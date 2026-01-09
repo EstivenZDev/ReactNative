@@ -24,10 +24,17 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="login"
         options={{
-          title: 'Explore',
+          title: 'Login',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="myaccount"
+        options={{
+          title: 'My Account',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.3" color={color} />,
         }}
       />
     </Tabs>
