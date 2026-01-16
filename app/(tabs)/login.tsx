@@ -1,11 +1,38 @@
-import { Button, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { handleLogin } from "@/services/auth";
 import { LinearGradient } from 'expo-linear-gradient';
-import { ImageBackground } from "react-native";
+import { useState } from "react";
+import { ActivityIndicator, Alert, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 
 
 export default function Login() {
+
+    const [loanding, setloading] = useState(false)
+    const [userEmail, setEmail] = useState("")
+    const [userPassword, setPassword] = useState("")
+
+
+    const handleSubmit = async ()=>{
+        setloading(true)
+        try {
+            const data = await handleLogin({userEmail,userPassword})
+            if (data.status===200){
+                Alert.alert("Ingreso con exito")
+            }
+        } catch (error: any) {
+            if (error.response?.status === 401) {
+                Alert.alert("Credenciales erroneas")
+            } else {
+                Alert.alert("Error", "Error en el servidor. Intenta de nuevo")
+            }
+        } finally {
+            setloading(false)
+        }
+    }
+
+
+
     return (
         <>
             <SafeAreaView style={{ flex: 1 }}>
@@ -23,7 +50,8 @@ export default function Login() {
                                         style={Style.input}
                                         placeholder="Tucorreo@gmail.com"
                                         placeholderTextColor={"#A4A4A4"}
-
+                                        value={userEmail}
+                                        onChangeText={setEmail}
                                     ></TextInput>
                                 </View>
                                 <View>
@@ -32,11 +60,12 @@ export default function Login() {
                                         style={Style.input}
                                         placeholder="Tu contraseña"
                                         placeholderTextColor={"#A4A4A4"}
-
+                                        value={userPassword}
+                                        onChangeText={setPassword}
                                     ></TextInput>
                                 </View>
                                 <View>
-                                    <Pressable>
+                                    <Pressable onPress={handleSubmit}>
                                         <LinearGradient
                                             colors={['#501794', '#3E70A1']}
                                             start={{ x: 0, y: 0 }}
@@ -47,7 +76,9 @@ export default function Login() {
                                                 borderRadius: 12,
                                                 alignItems: 'center',
                                             }}>
-                                            <Text style={Style.textPresseable}>Ingresar</Text>
+                                            <Text style={Style.textPresseable}>
+                                                {loanding ? <ActivityIndicator size="large" color="#000000ff"/>:"Ingresar"}
+                                            </Text>
                                         </LinearGradient>
                                     </Pressable>
                                 </View>
