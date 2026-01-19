@@ -1,37 +1,22 @@
-import { handleLogin } from "@/services/auth";
+import { useAuth } from "@/hooks/useAuth";
 import { LinearGradient } from 'expo-linear-gradient';
-import { useState } from "react";
-import { ActivityIndicator, Alert, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
+import { ActivityIndicator, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 
 
 export default function Login() {
+    const {
+        handleSubmit,
+        loanding,
+        userEmail,
+        userPassword,
+        setEmail,
+        setPassword
+    } = useAuth()
 
-    const [loanding, setloading] = useState(false)
-    const [userEmail, setEmail] = useState("")
-    const [userPassword, setPassword] = useState("")
-
-
-    const handleSubmit = async ()=>{
-        setloading(true)
-        try {
-            const data = await handleLogin({userEmail,userPassword})
-            if (data.status===200){
-                Alert.alert("Ingreso con exito")
-            }
-        } catch (error: any) {
-            if (error.response?.status === 401) {
-                Alert.alert("Credenciales erroneas")
-            } else {
-                Alert.alert("Error", "Error en el servidor. Intenta de nuevo")
-            }
-        } finally {
-            setloading(false)
-        }
-    }
-
-
+    const router = useRouter()
 
     return (
         <>
@@ -63,6 +48,11 @@ export default function Login() {
                                         value={userPassword}
                                         onChangeText={setPassword}
                                     ></TextInput>
+                                </View>
+                                <View>
+                                    <Text style={{color:"#A4A4A4"}}>¿No tienes cuenta? Registrate <Text 
+                                    style={{color:"#01e8f8ff", fontWeight: "bold",}}
+                                    onPress={()=>{router.replace("/(tabs)/register")}}>aqui</Text> </Text>
                                 </View>
                                 <View>
                                     <Pressable onPress={handleSubmit}>

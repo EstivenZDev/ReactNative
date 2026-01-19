@@ -12,3 +12,18 @@ export const handleLogin= async ({userEmail, userPassword}:loginProps)=>{
     })
     return data
 }
+
+
+interface FormData {
+  cc: string;
+  name: string;
+  tel: string;
+  email: string;
+  pass: string;
+}
+
+
+export const handleRegister= async (formDataUser:FormData)=>{
+    const data = await axios.post("https://taskload-one.vercel.app/api/user", formDataUser)
+    return data
+}
